@@ -1,0 +1,16 @@
+# 本地开发/测试相关，不进镜像
+test/
+tools/
+docs/
+api/
+node_modules/
+.vercel/
+.git/
+*.md
+*.bat
+*.ps1
+*.txt
+*.mp3
+*.wav
+.env
+.env.*
