@@ -1,0 +1,49 @@
+# ---- 密钥和本地环境变量（绝对不要提交）----
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+
+# ---- Vercel 本地元数据 ----
+.vercel/
+
+# ---- 依赖 ----
+node_modules/
+
+# ---- Python 缓存 ----
+__pycache__/
+*.py[cod]
+
+# ---- 系统和编辑器缓存 ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# ---- 日志和临时文件 ----
+*.log
+*.tmp
+*.bak
+*.swp
+
+# ---- 本地测试生成物（样音、截图、浏览器产物）----
+test/*.mp3
+test/*.wav
+test/*.png
+test/shots/
+*.crdownload
+
+# ---- 与 LyrClick 无关的目录 ----
+_lunatv_src/
+
+# ---- 旧草稿/临时说明 ----
+code .txt
+开发说明书.txt
+
+# ---- 论文与二进制文档（不属于 GitHub 运行源码）----
+paper/
+*.docx
+*.pdf
