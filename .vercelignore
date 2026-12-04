@@ -1,0 +1,39 @@
+# 部署到 Vercel 时不上传的东西。
+# 重要：Vercel 会把没被忽略的文件当静态资源发布出去，
+# 所以密钥、本地测试脚本、样音、无关目录都必须排除。
+
+# 密钥（绝对不上传）
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+
+# 本地测试与工具（线上用不到）
+test/
+tools/
+docs/
+paper/
+
+# 本地样音、截图、二进制资料
+*.mp3
+*.wav
+*.png
+*.docx
+*.pdf
+
+# 本地脚本与说明
+*.bat
+*.txt
+README.md
+
+# 依赖、缓存、Vercel 本地元数据
+node_modules/
+__pycache__/
+*.py[cod]
+.vercel/
+.git/
+
+# 与 LyrClick 无关的目录
+_lunatv_src/
