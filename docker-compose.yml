@@ -1,0 +1,36 @@
+# LyrClick 词点听 —— 飞牛 NAS 一键部署
+#
+# 用法（在 NAS 上这个文件所在目录执行）：
+#   docker compose up -d
+#
+# 说明：
+#   lyrclick  → 应用本体（静态页 + 转发分词/发音接口），只吃内存不吃 CPU
+#   tunnel    → Cloudflare 隧道，把内网的 8787 暴露到公网（不需要公网 IP、不用开路由器端口）
+
+services:
+  lyrclick:
+    build: .
+    image: lyrclick:latest
+    container_name: lyrclick
+    restart: unless-stopped
+    env_file: .env                 # 密钥只放在这个文件里，别提交到 git
+    ports:
+      - "8787:8787"                # 局域网直接访问 http://NAS的IP:8787
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+  tunnel:
+    # 国内拉 Docker Hub 超时，走加速源（可换成 dockerproxy.net）
+    image: docker.1ms.run/cloudflare/cloudflared:latest
+    container_name: lyrclick-tunnel
+    restart: unless-stopped
+    # 免费快速隧道：容器启动后会在日志里打印一个 https://xxx.trycloudflare.com 地址
+    #   查看地址：docker logs lyrclick-tunnel | grep trycloudflare
+    # 想固定域名就把下面这行换成：tunnel --no-autoupdate run --token <你的隧道token>
+    command: tunnel --url http://lyrclick:8787 --no-autoupdate
+    depends_on:
+      - lyrclick

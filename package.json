@@ -1,0 +1,14 @@
+{
+  "name": "lyrclick",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "LyrClick 词点听 —— 东南亚语种歌词点读器（粘贴歌词 → AI 分词 → 点词发音 → 慢速跟唱）",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "test": "node test/proxy.mjs && node test/e2e.mjs && node test/mobile.mjs && node test/piper.mjs",
+    "test:live": "node test/detect-live.mjs && node test/split-live.mjs && node test/tts-cloud.mjs && node test/e2e-live.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
